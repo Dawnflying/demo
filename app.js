@@ -114,6 +114,11 @@ class KidsLearningApp {
         this.setupEventListeners();
         this.updateUI();
         this.checkNewDay();
+
+        // 初始化学习活动模块
+        if (typeof LearningActivities !== 'undefined') {
+            window.activities = new LearningActivities(this);
+        }
     }
 
     // 设置事件监听器
@@ -158,8 +163,24 @@ class KidsLearningApp {
     updateUI() {
         this.updateDate();
         this.updateStarsDisplay();
+        this.updateProgress();
         this.renderTasks();
         this.renderBadges();
+    }
+
+    // 更新进度条
+    updateProgress() {
+        const totalTasks = this.tasks.length;
+        const completedCount = this.completedTasks.size;
+        const progress = totalTasks > 0 ? Math.round((completedCount / totalTasks) * 100) : 0;
+
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        if (progressBar && progressText) {
+            progressBar.style.width = progress + '%';
+            progressText.textContent = progress + '%';
+        }
     }
 
     // 更新日期显示
@@ -198,7 +219,13 @@ class KidsLearningApp {
             // 添加点击事件
             taskCard.addEventListener('click', () => {
                 if (!this.completedTasks.has(task.id)) {
-                    this.completeTask(task);
+                    // 如果有活动模块，启动对应的学习活动
+                    if (window.activities && ['numbers', 'letters', 'colors', 'shapes', 'reading', 'puzzle'].includes(task.id)) {
+                        window.activities.startActivity(task.id);
+                    } else {
+                        // 否则直接完成任务
+                        this.completeTask(task);
+                    }
                 }
             });
 
@@ -306,6 +333,13 @@ class KidsLearningApp {
                     shouldUnlock = true;
                 }
 
+                if (badge.id === 'week_streak') {
+                    const streak = this.calculateStreak();
+                    if (streak >= 7) {
+                        shouldUnlock = true;
+                    }
+                }
+
                 if (shouldUnlock) {
                     badge.unlocked = true;
                     newBadgeUnlocked = true;
@@ -343,12 +377,27 @@ class KidsLearningApp {
 
     // 计算连续学习天数
     calculateStreak() {
-        if (this.learningHistory.length === 0) return 0;
+        // 如果今天有完成任务，从今天开始计数
+        let streak = this.completedTasks.size > 0 ? 1 : 0;
 
-        let streak = 1;
+        if (this.learningHistory.length === 0) return streak;
+
         const sortedHistory = [...this.learningHistory].sort((a, b) =>
             new Date(b.date) - new Date(a.date)
         );
+
+        // 检查历史记录中的最近一天是否是昨天
+        const today = new Date();
+        const mostRecent = new Date(sortedHistory[0].date);
+        const daysSinceRecent = Math.floor((today - mostRecent) / (1000 * 60 * 60 * 24));
+
+        // 如果最近一次学习不是昨天或今天，连续学习中断
+        if (daysSinceRecent > 1) return streak;
+
+        // 如果最近一次学习是昨天，继续计算连续天数
+        if (daysSinceRecent === 1 && this.completedTasks.size > 0) {
+            streak = 1;
+        }
 
         for (let i = 0; i < sortedHistory.length - 1; i++) {
             const current = new Date(sortedHistory[i].date);
