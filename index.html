@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小宝贝学习乐园 🌈</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 模式切换 -->
+    <div class="mode-switch">
+        <button id="parentModeBtn" class="mode-btn">👨‍👩‍👧 家长模式</button>
+    </div>
+
+    <!-- 儿童主界面 -->
+    <div id="childMode" class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="emoji">🌈</span>
+                小宝贝学习乐园
+                <span class="emoji">✨</span>
+            </h1>
+            <div class="date-display" id="dateDisplay"></div>
+        </header>
+
+        <!-- 奖励展示 -->
+        <div class="rewards-section">
+            <div class="stars-container">
+                <span class="reward-label">今天的星星:</span>
+                <span class="stars-count" id="starsCount">⭐ 0</span>
+            </div>
+            <div class="total-stars">
+                <span class="reward-label">总星星:</span>
+                <span class="total-count" id="totalStars">🌟 0</span>
+            </div>
+        </div>
+
+        <!-- 每日任务列表 -->
+        <div class="tasks-container">
+            <h2 class="section-title">📝 今天的任务</h2>
+            <div class="tasks-grid" id="tasksGrid">
+                <!-- 任务卡片将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 奖励展示墙 -->
+        <div class="badges-section">
+            <h2 class="section-title">🏆 我的成就</h2>
+            <div class="badges-grid" id="badgesGrid">
+                <!-- 徽章将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 家长控制面板 -->
+    <div id="parentMode" class="container parent-panel" style="display: none;">
+        <header class="header">
+            <h1 class="title">家长控制面板</h1>
+            <button id="backToChildBtn" class="back-btn">返回儿童模式</button>
+        </header>
+
+        <!-- 统计面板 -->
+        <div class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-value" id="statTodayTasks">0</div>
+                <div class="stat-label">今日完成任务</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statTotalStars">0</div>
+                <div class="stat-label">累计星星</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statStreak">0</div>
+                <div class="stat-label">连续学习天数</div>
+            </div>
+        </div>
+
+        <!-- 任务管理 -->
+        <div class="task-manager">
+            <h2 class="section-title">任务管理</h2>
+            <div class="task-controls">
+                <button class="control-btn" id="resetDailyBtn">🔄 重置今日任务</button>
+                <button class="control-btn" id="clearDataBtn">🗑️ 清空所有数据</button>
+            </div>
+        </div>
+
+        <!-- 学习历史 -->
+        <div class="history-section">
+            <h2 class="section-title">学习历史</h2>
+            <div id="historyList" class="history-list">
+                <!-- 历史记录将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 完成任务的庆祝动画 -->
+    <div id="celebrationOverlay" class="celebration-overlay" style="display: none;">
+        <div class="celebration-content">
+            <div class="celebration-emoji">🎉</div>
+            <div class="celebration-text">太棒了!</div>
+            <div class="celebration-stars">⭐⭐⭐</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
